@@ -1,8 +1,8 @@
 import torch
 import torch.nn as nn
 
-from transformer import TransformBlock
-from layer_norm import LayerNorm
+from gpt2.transformer import TransformBlock
+from gpt2.layer_norm import LayerNorm
 
 
 class GPTModel(nn.Module):

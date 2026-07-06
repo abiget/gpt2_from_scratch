@@ -1,8 +1,8 @@
 import torch.nn as nn
 
-from feed_forward import FeedForward
-from multi_head_attention import MultiHeadAttention
-from layer_norm import LayerNorm
+from gpt2.feed_forward import FeedForward
+from gpt2.multi_head_attention import MultiHeadAttention
+from gpt2.layer_norm import LayerNorm
 
 
 class TransformBlock(nn.Module):

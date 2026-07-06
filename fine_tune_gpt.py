@@ -8,7 +8,7 @@ import tiktoken
 from functools import partial
 from torch.utils.data import DataLoader
 from data_loader import custom_collate_fn, InstructionDataset
-from gpt_model import GPTModel
+from gpt2.gpt_model import GPTModel
 from loss_function import calc_loss_loader
 from train import train_model_simple
 from utils import (
@@ -22,7 +22,7 @@ from utils import download_and_load_dataset_file, format_input
 tokenizer = tiktoken.get_encoding("gpt2")
 device = torch.device("cpu")
 
-file_path = "instruction-data.json"
+file_path = "data/instruction-data.json"
 url = (
     "https://raw.githubusercontent.com/rasbt/LLMs-from-scratch"
     "/main/ch07/01_main-chapter-code/instruction-data.json"
