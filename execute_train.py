@@ -63,3 +63,11 @@ train_losses, val_losses, token_seen = train_model_simple(
     start_context="Every effort moves you",
     tokenizer=tokenizer,
 )
+
+torch.save(
+    {
+        "model_state_dict": model.state_dict(),
+        "optimizer_state_dict": optimizer.state_dict(),
+    },
+    "checkpoints/model_and_optimizer.pth",
+)
