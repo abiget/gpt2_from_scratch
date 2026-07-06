@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 import tiktoken
 
-from gpt_model import GPTModel
+from gpt2.gpt_model import GPTModel
 from data_loader import create_dataloader_v1
 from data_spliter import split_data_samples
 from train import train_model_simple
