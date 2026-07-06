@@ -16,13 +16,13 @@ GPT_CONFIG_124M = {
     "n_heads": 12,
     "n_layers": 12,
     "drop_rate": 0.1,
-    "qkv_bias": False
+    "qkv_bias": False,
 }
 
 tokenizer = tiktoken.get_encoding("gpt2")
 
 train_data, val_data = split_data_samples(
-    tokenizer=tokenizer
+    tokenizer=tokenizer, file_path="data/en.wiki.train.tokens"
 )
 
 train_loader = create_dataloader_v1(
@@ -32,7 +32,7 @@ train_loader = create_dataloader_v1(
     stride=GPT_CONFIG_124M["context_length"],
     drop_last=True,
     shuffle=True,
-    num_workers=0
+    num_workers=0,
 )
 
 val_loader = create_dataloader_v1(
@@ -42,20 +42,24 @@ val_loader = create_dataloader_v1(
     stride=GPT_CONFIG_124M["context_length"],
     drop_last=False,
     shuffle=False,
-    num_workers=0
+    num_workers=0,
 )
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 model = GPTModel(GPT_CONFIG_124M)
 model.to(device)
-optimizer = torch.optim.AdamW(
-    model.parameters(),
-    lr=0.0004, weight_decay=0.1
-)
+optimizer = torch.optim.AdamW(model.parameters(), lr=0.0004, weight_decay=0.1)
 num_epochs = 1
 train_losses, val_losses, token_seen = train_model_simple(
-    model, train_loader, val_loader, optimizer, device,
-    num_epochs=num_epochs, eval_freq=5, eval_iter=5,
-    start_context="Every effort moves you", tokenizer=tokenizer
+    model,
+    train_loader,
+    val_loader,
+    optimizer,
+    device,
+    num_epochs=num_epochs,
+    eval_freq=5,
+    eval_iter=5,
+    start_context="Every effort moves you",
+    tokenizer=tokenizer,
 )
